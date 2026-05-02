@@ -1,12 +1,12 @@
 # Oil Market Streaming Dashboard 🛢️
 
-Ein professionelles Portfolio-Projekt mit Streamlit und Python zur Analyse des Zusammenhangs zwischen Rohoel-Benchmark-Preisen (Brent/WTI) und grossen Energieaktien.
+Ein professionelles Portfolio-Projekt mit Streamlit und Python zur Analyse des Zusammenhangs zwischen Rohöl-Benchmark-Preisen (Brent/WTI) und grossen Energieaktien.
 
 ---
 
 ## 🎯 Projektziel
 
-Die Anwendung demonstriert praxisnahe Data-Engineering- und Analysefaehigkeiten:
+Die Anwendung demonstriert praxisnahe Data-Engineering- und Analysefähigkeiten:
 
 | Kompetenzbereich | Demonstration |
 |---|---|
@@ -31,10 +31,10 @@ Die Anwendung demonstriert praxisnahe Data-Engineering- und Analysefaehigkeiten:
 
 ## ✨ Features
 
-- **Dynamisches Datenladen** - Beliebiger Zeitraum und frei waehlbare Aktien
-- **Preisverlauf** - Ueberlagerte Liniendiagramme; optionale Normalisierung auf Basis 100
+- **Dynamisches Datenladen** - Beliebiger Zeitraum und frei wählbare Aktien
+- **Preisverlauf** - Überlagerte Liniendiagramme; optionale Normalisierung auf Basis 100
 - **Korrelationsanalyse** - Pearson-Korrelationsmatrix (Heatmap) und rollierende Korrelation
-- **Lag-Analyse** - Erkennung, ob der Oelpreis der Aktie vor- oder nachlaeuft (slider-gesteuert)
+- **Lag-Analyse** - Erkennung, ob der Ölpreis der Aktie vor- oder nachläuft (slider-gesteuert)
 - **Gleitende Durchschnitte** - 7- und 30-Tage-SMA
 - **Scatter / Regression** - Tagesrendite-Streudiagramm mit linearer Trendlinie
 - **Kennzahlen** - Durchschnittspreis, Standardabweichung, Gesamtrendite je Asset
@@ -51,14 +51,14 @@ python -m venv .venv
 # Windows PowerShell:
 .venv\Scripts\Activate.ps1
 
-# 3. Abhaengigkeiten installieren
+# 3. Abhängigkeiten installieren
 pip install -r requirements.txt
 
 # 4. Dashboard starten
 streamlit run app.py
 ```
 
-Oeffne http://localhost:8501 im Browser.
+Öffne http://localhost:8501 im Browser.
 
 ---
 
@@ -95,17 +95,17 @@ oil-market-streaming-dashboard/
 
 Die Datenschicht verwendet eine abstrakte Basisklasse BaseDataLoader.
 
-Um eine andere Datenquelle (z. B. Alpha Vantage, Quandl oder eine proprietaere API) einzubinden:
+Um eine andere Datenquelle (z. B. Alpha Vantage, Quandl oder eine proprietäre API) einzubinden:
 
 1. Neue Unterklasse von BaseDataLoader in [src/data/data_loader.py](src/data/data_loader.py) erstellen.
 2. Methode fetch_price_series(symbol, start_date, end_date) implementieren.
-3. Den Loader in load_market_data(..., loader=MeinLoader()) uebergeben.
+3. Den Loader in load_market_data(..., loader=MeinLoader()) übergeben.
 
 ---
 
-## 📌 Portfolio-Begruendung
+## 📌 Portfolio-Begründung
 
-Dieses Projekt wurde entwickelt, um zu zeigen, wie Data-Engineering-Grundlagen und analytisches Denken auf reale Finanzdaten angewendet werden koennen. Der Zusammenhang zwischen Oelpreisen und Energieaktien ist ein bekanntes makrooekonomisches Phaenomen und bietet einen ueberzeugenden, praxisnahen Anwendungsfall.
+Dieses Projekt wurde entwickelt, um zu zeigen, wie Data-Engineering-Grundlagen und analytisches Denken auf reale Finanzdaten angewendet werden können. Der Zusammenhang zwischen Ölpreisen und Energieaktien ist ein bekanntes makroökonomisches Phänomen und bietet einen überzeugenden, praxisnahen Anwendungsfall.
 
 ---
 
