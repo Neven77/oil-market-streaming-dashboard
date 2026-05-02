@@ -11,6 +11,7 @@ loader classes that share the same interface.
 
 import yfinance as yf
 import pandas as pd
+import requests
 from typing import Optional
 
 
@@ -98,7 +99,12 @@ class YFinanceLoader(BaseDataLoader):
                 progress=False,
                 auto_adjust=True,
             )
-        except Exception:  # network errors, bad ticker, etc.
+        except (requests.exceptions.RequestException, ConnectionError, OSError):
+            # Network-level failures: return an empty Series so the caller can
+            # handle missing data gracefully.
+            return pd.Series(dtype=float, name=ticker)
+        except ValueError:
+            # yfinance raises ValueError for unrecognised ticker symbols.
             return pd.Series(dtype=float, name=ticker)
 
         if raw.empty:

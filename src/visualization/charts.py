@@ -60,7 +60,7 @@ def build_price_chart(
         is_oil = col == oil_col
         colour = OIL_COLOUR if is_oil else STOCK_COLOURS[i % len(STOCK_COLOURS)]
         width = 2.5 if is_oil else 1.8
-        dash = "solid" if is_oil else "solid"
+        dash = "solid" if is_oil else "dot"
 
         fig.add_trace(
             go.Scatter(

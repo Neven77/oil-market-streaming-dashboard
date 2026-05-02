@@ -30,7 +30,12 @@ def normalise_to_base(
     pd.DataFrame
         Normalised DataFrame of the same shape as *df*.
     """
-    first_valid = df.apply(lambda col: col.dropna().iloc[0] if not col.dropna().empty else np.nan)
+    def _first_valid(col: pd.Series) -> float:
+        """Return the first non-NaN value of *col*, or NaN if all values are NaN."""
+        dropped = col.dropna()
+        return dropped.iloc[0] if not dropped.empty else float("nan")
+
+    first_valid = df.apply(_first_valid)
     return (df / first_valid) * base
 
 
